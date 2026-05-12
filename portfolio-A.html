@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — AI Product Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --border: #e8e6e1;
+    --text-primary: #141412;
+    --text-secondary: #6b6860;
+    --text-muted: #a8a49e;
+    --accent: #1a1a18;
+    --accent-soft: #f0ede8;
+    --tag-bg: #f4f2ef;
+    --metric-accent: #0f7b5e;
+    --radius: 2px;
+    --transition: 0.2s ease;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HEADER */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(250, 250, 249, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+  }
+
+  .logo {
+    font-family: 'Instrument Serif', serif;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  nav a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: color var(--transition);
+  }
+
+  nav a:hover { color: var(--text-primary); }
+
+  .lang-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-left: 8px;
+  }
+
+  .lang-btn {
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all var(--transition);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .lang-btn.active {
+    background: var(--text-primary);
+    color: white;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 140px 40px 100px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text-secondary);
+    margin-bottom: 28px;
+  }
+
+  .hero-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(48px, 7vw, 88px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    margin-bottom: 32px;
+    max-width: 14ch;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--text-secondary);
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    color: var(--text-secondary);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--text-primary);
+    color: white;
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: opacity var(--transition);
+  }
+
+  .hero-cta:hover { opacity: 0.8; }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 72px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-item { }
+
+  .stat-number {
+    font-family: 'Instrument Serif', serif;
+    font-size: 36px;
+    letter-spacing: -0.03em;
+    color: var(--metric-accent);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* SECTION */
+  section {
+    padding: 100px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 60px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .section-line {
+    height: 1px;
+    background: var(--border);
+    flex: 1;
+  }
+
+  /* CASE STUDY */
+  .case-study {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 80px;
+  }
+
+  .cs-main {
+    background: var(--surface);
+    padding: 48px;
+  }
+
+  .cs-sidebar {
+    background: var(--accent-soft);
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .cs-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    background: var(--tag-bg);
+    border-radius: 2px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .cs-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 36px;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+
+  .cs-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+
+  .cs-process {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .process-step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .process-num {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding-top: 2px;
+    min-width: 20px;
+    letter-spacing: 0.06em;
+  }
+
+  .process-content {}
+
+  .process-title {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .process-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .metrics-block {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .metric-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .metric-value {
+    font-family: 'Instrument Serif', serif;
+    font-size: 40px;
+    letter-spacing: -0.03em;
+    color: var(--metric-accent);
+    line-height: 1;
+  }
+
+  .metric-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .metric-detail {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .metric-divider {
+    height: 1px;
+    background: var(--border);
+  }
+
+  .sidebar-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .role-item {
+    font-size: 13px;
+    color: var(--text-secondary);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .role-item:last-child { border-bottom: none; }
+
+  /* AI PROJECTS GRID */
+  .ai-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .ai-card {
+    background: var(--surface);
+    padding: 36px;
+    transition: background var(--transition);
+    cursor: default;
+  }
+
+  .ai-card:hover { background: var(--accent-soft); }
+
+  .ai-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+
+  .ai-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--tag-bg);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .ai-category {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 3px 8px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+
+  .ai-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    line-height: 1.25;
+  }
+
+  .ai-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+
+  .ai-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-size: 11px;
+    padding: 3px 8px;
+    background: var(--tag-bg);
+    border-radius: 2px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-intro {
+    font-family: 'Instrument Serif', serif;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: var(--text-primary);
+  }
+
+  .about-text {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 32px;
+  }
+
+  .skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-tag {
+    font-size: 12px;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--text-secondary);
+  }
+
+  /* CONTACT */
+  .contact-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 60px;
+    background: var(--text-primary);
+    border-radius: 4px;
+    color: white;
+  }
+
+  .contact-left {}
+
+  .contact-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 16px;
+  }
+
+  .contact-headline {
+    font-family: 'Instrument Serif', serif;
+    font-size: 40px;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    max-width: 380px;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-end;
+  }
+
+  .contact-link {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color var(--transition);
+  }
+
+  .contact-link:hover { color: white; }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 40px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  footer span {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* DIVIDER */
+  .section-divider {
+    max-width: 1100px;
+    margin: 0 auto;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    header { padding: 0 20px; }
+    nav a { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    .hero-stats { flex-direction: column; gap: 24px; }
+    section { padding: 60px 20px; }
+    .case-study { grid-template-columns: 1fr; }
+    .cs-sidebar { order: -1; }
+    .ai-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .contact-block { flex-direction: column; gap: 40px; padding: 40px; }
+    .contact-links { align-items: flex-start; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+
+  /* ANIMATION */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow { animation: fadeUp 0.6s ease both; animation-delay: 0.1s; }
+  .hero-title { animation: fadeUp 0.6s ease both; animation-delay: 0.2s; }
+  .hero-desc { animation: fadeUp 0.6s ease both; animation-delay: 0.3s; }
+  .hero-cta { animation: fadeUp 0.6s ease both; animation-delay: 0.4s; }
+  .hero-stats { animation: fadeUp 0.6s ease both; animation-delay: 0.5s; }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="logo" data-zh="Portfolio" data-en="Portfolio">Portfolio</a>
+  <nav>
+    <a href="#work" data-zh="作品" data-en="Work">作品</a>
+    <a href="#about" data-zh="關於" data-en="About">關於</a>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('zh')">ZH</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <p class="hero-eyebrow" data-zh="AI Product Manager" data-en="AI Product Manager">AI Product Manager</p>
+    <h1 class="hero-title" data-zh="讓 AI tools<br>融入在<em>生活</em>之中" data-en="Weaving AI tools<br>into <em>everyday</em> life">讓 AI tools<br>融入在<em>生活</em>之中</h1>
+    <p class="hero-desc" data-zh="擁有軟體 PM 近三年的經驗，不再只是 teller，而是正在成為 builder 的路上。" data-en="Nearly three years of software PM experience — no longer just a teller, but on the path to becoming a builder.">擁有軟體 PM 近三年的經驗，不再只是 teller，而是正在成為 builder 的路上。</p>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">+30%</div>
+        <div class="stat-label" data-zh="尊貴會員年成長（vs. 2025）" data-en="Premium Member Growth (vs. 2025)">尊貴會員年成長（vs. 2025）</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">99.56%</div>
+        <div class="stat-label" data-zh="首頁載入成功率" data-en="Homepage Load Success Rate">首頁載入成功率</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">+66%</div>
+        <div class="stat-label" data-zh="平均看片率提升（vs. 2025）" data-en="Avg. Watch Rate Growth (vs. 2025)">平均看片率提升（vs. 2025）</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="section-header">
+      <span class="section-label" data-zh="專業案例" data-en="Professional Work">專業案例</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="case-study">
+      <div class="cs-main">
+        <span class="cs-tag" data-zh="影音 App · 搜尋功能" data-en="Video App · Search Feature">影音 App · 搜尋功能</span>
+        <h2 class="cs-title" data-zh="搜尋頁改版：<br>熱搜推薦即時化" data-en="Search Page Redesign:<br>Real-time Trending">搜尋頁改版：<br>熱搜推薦即時化</h2>
+        <p class="cs-desc" data-zh="舊版熱搜以累積搜尋量排序，資料更新頻率低，容易出現過時關鍵字佔據熱門位置。改版後導入時效性權重機制，以 8 小時對比 7 天平均成長率動態計算熱搜，每 5 分鐘更新一次，即時反映用戶當下搜尋趨勢。" data-en="The old search used cumulative volume rankings with low refresh rates, causing outdated keywords to dominate. The redesign introduced a time-weighted trending algorithm — comparing 8-hour volume against 7-day averages, refreshing every 5 minutes to reflect real-time user intent.">舊版熱搜以累積搜尋量排序，資料更新頻率低，容易出現過時關鍵字佔據熱門位置。改版後導入時效性權重機制，以 8 小時對比 7 天平均成長率動態計算熱搜，每 5 分鐘更新一次，即時反映用戶當下搜尋趨勢。</p>
+        <div class="cs-process">
+          <div class="process-step">
+            <span class="process-num">01</span>
+            <div class="process-content">
+              <div class="process-title" data-zh="問題定義" data-en="Problem Definition">問題定義</div>
+              <div class="process-desc" data-zh="舊版資訊層次不清晰，熱搜缺乏即時感，分類區塊佔用過多視覺空間，歷史搜尋位置不符合用戶流程。" data-en="Poor information hierarchy, trending search lacked recency signals, category blocks consumed excessive visual space, and history search was positioned before user intent formed.">舊版資訊層次不清晰，熱搜缺乏即時感，分類區塊佔用過多視覺空間，歷史搜尋位置不符合用戶流程。</div>
+            </div>
+          </div>
+          <div class="process-step">
+            <span class="process-num">02</span>
+            <div class="process-content">
+              <div class="process-title" data-zh="後端邏輯設計" data-en="Backend Logic Design">後端邏輯設計</div>
+              <div class="process-desc" data-zh="定義關鍵字篩選規則（長度、搜尋量門檻、過濾無結果詞）與成長率計算公式，設計防資料不足的 fallback 邏輯。" data-en="Defined keyword filtering rules (length, volume thresholds, no-result exclusions) and the growth rate formula, plus fallback logic when insufficient trending data exists.">定義關鍵字篩選規則（長度、搜尋量門檻、過濾無結果詞）與成長率計算公式，設計防資料不足的 fallback 邏輯。</div>
+            </div>
+          </div>
+          <div class="process-step">
+            <span class="process-num">03</span>
+            <div class="process-content">
+              <div class="process-title" data-zh="UI 重構與協作" data-en="UI Redesign & Collaboration">UI 重構與協作</div>
+              <div class="process-desc" data-zh="重新梳理頁面資訊層次，將歷史搜尋後移至鍵盤展開時出現，強化熱搜視覺辨識度，每日 stand-up 追蹤開發進度。" data-en="Restructured page hierarchy, moved search history to keyboard-trigger state, enhanced trending visual cues, and ran daily stand-ups to track development progress.">重新梳理頁面資訊層次，將歷史搜尋後移至鍵盤展開時出現，強化熱搜視覺辨識度，每日 stand-up 追蹤開發進度。</div>
+            </div>
+          </div>
+          <div class="process-step">
+            <span class="process-num">04</span>
+            <div class="process-content">
+              <div class="process-title" data-zh="數據埋點與成效追蹤" data-en="Analytics & Measurement">數據埋點與成效追蹤</div>
+              <div class="process-desc" data-zh="規劃 GA4 事件路徑，設定搜尋頁 PV、關鍵字點擊數、無結果比例為核心指標，上線後持續觀察數據變化。" data-en="Designed GA4 event tracking, defined core metrics (PV, keyword clicks, zero-result rate), and monitored post-launch data trends weekly.">規劃 GA4 事件路徑，設定搜尋頁 PV、關鍵字點擊數、無結果比例為核心指標，上線後持續觀察數據變化。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cs-sidebar">
+        <div>
+          <div class="sidebar-label" data-zh="上線成效" data-en="Launch Results">上線成效</div>
+          <div class="metrics-block">
+            <div class="metric-row">
+              <div class="metric-value">+74%</div>
+              <div class="metric-name" data-zh="搜尋頁 PV 成長" data-en="Search Page PV">搜尋頁 PV 成長</div>
+              <div class="metric-detail" data-zh="週均從 10,000–12,000 成長至 21,257（上線首週）" data-en="Weekly avg: 10K–12K → 21,257 (first week post-launch)">週均從 10,000–12,000 成長至 21,257（上線首週）</div>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-row">
+              <div class="metric-value">−43%</div>
+              <div class="metric-name" data-zh="搜尋無結果比例" data-en="Zero-Result Rate">搜尋無結果比例</div>
+              <div class="metric-detail" data-zh="從 39–43% 降至 22.66%，搜尋精準度大幅改善" data-en="Dropped from 39–43% to 22.66%, significant search quality improvement">從 39–43% 降至 22.66%，搜尋精準度大幅改善</div>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-row">
+              <div class="metric-value">21,516</div>
+              <div class="metric-name" data-zh="日均關鍵字點擊" data-en="Daily Keyword Clicks">日均關鍵字點擊</div>
+              <div class="metric-detail" data-zh="用戶互動行為明顯提升，幾乎每位用戶都使用一次熱搜" data-en="Near 1:1 click-per-user ratio on trending search after launch">用戶互動行為明顯提升，幾乎每位用戶都使用一次熱搜</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="sidebar-label" data-zh="我的角色" data-en="My Role">我的角色</div>
+          <div class="role-item" data-zh="需求定義與功能規格書" data-en="Requirements & PRD">需求定義與功能規格書</div>
+          <div class="role-item" data-zh="後端篩選邏輯設計" data-en="Backend Logic Design">後端篩選邏輯設計</div>
+          <div class="role-item" data-zh="RD / UI 設計師協作" data-en="RD & Designer Collaboration">RD / UI 設計師協作</div>
+          <div class="role-item" data-zh="測試與 Bug 追蹤" data-en="Testing & Bug Tracking">測試與 Bug 追蹤</div>
+          <div class="role-item" data-zh="GA4 數據埋點規劃" data-en="GA4 Event Tracking">GA4 數據埋點規劃</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top: 80px;">
+      <span class="section-label" data-zh="AI 專案" data-en="AI Projects">AI 專案</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="ai-grid">
+      <div class="ai-card">
+        <div class="ai-card-header">
+          <div class="ai-icon">🏢</div>
+          <span class="ai-category" data-zh="MVP · Replit" data-en="MVP · Replit">MVP · Replit</span>
+        </div>
+        <h3 class="ai-title" data-zh="社區管理 App" data-en="Community Management App">社區管理 App</h3>
+        <p class="ai-desc" data-zh="發現社區日常管理痛點（手抄瓦斯表、紙本申請、設施預約無電子化），以商業模式、TA 與核心用戶路徑為 Prompt，透過 AI 快速產出 Wireframe 與程式碼原型，自行規劃數據埋點與兩端（社區/開發者）的不同指標需求。" data-en="Identified community management pain points (manual meter reading, paper applications, no digital facility booking). Used business model, TA, and user flows as prompts to generate wireframes and code prototypes via AI. Designed dual analytics tracking for community vs. developer metrics.">發現社區日常管理痛點，以商業模式與用戶路徑為 Prompt，透過 AI 快速產出 Wireframe 與程式碼原型，並規劃雙端數據埋點策略。</p>
+        <div class="ai-tags">
+          <span class="tag">Replit</span>
+          <span class="tag">Prompt Engineering</span>
+          <span class="tag" data-zh="商業模式" data-en="Business Model">商業模式</span>
+          <span class="tag" data-zh="數據埋點" data-en="Analytics">數據埋點</span>
+        </div>
+      </div>
+
+      <div class="ai-card">
+        <div class="ai-card-header">
+          <div class="ai-icon">📊</div>
+          <span class="ai-category" data-zh="自動化 · Claude API" data-en="Automation · Claude API">自動化 · Claude API</span>
+        </div>
+        <h3 class="ai-title" data-zh="GA 自動分析報表" data-en="GA Auto-Report Generator">GA 自動分析報表</h3>
+        <p class="ai-desc" data-zh="解決 PM 日常在 GA 探索中手動拉報表的繁瑣過程。串接 Claude API，設計三層 Pipeline（數據層 → 分析層 → 報表層），自動產出含圖表的 HTML 報表，並設定每週排程與 Telegram 異常通報。" data-en="Automated the tedious GA report-pulling workflow PMs face daily. Built a 3-layer pipeline (data → analysis → report), integrated Claude API for natural language insights, and set up weekly scheduling with Telegram anomaly alerts.">解決 PM 日常在 GA 探索中手動拉報表的繁瑣過程，串接 Claude API，自動產出含圖表的 HTML 報表與異常通報。</p>
+        <div class="ai-tags">
+          <span class="tag">Claude API</span>
+          <span class="tag">Python</span>
+          <span class="tag">GA4</span>
+          <span class="tag">Telegram</span>
+          <span class="tag" data-zh="自動排程" data-en="Scheduling">自動排程</span>
+        </div>
+      </div>
+
+      <div class="ai-card">
+        <div class="ai-card-header">
+          <div class="ai-icon">📈</div>
+          <span class="ai-category" data-zh="日常工具 · Telegram Bot" data-en="Daily Tool · Telegram Bot">日常工具 · Telegram Bot</span>
+        </div>
+        <h3 class="ai-title" data-zh="AI 股價通知 Bot" data-en="AI Stock Alert Bot">AI 股價通知 Bot</h3>
+        <p class="ai-desc" data-zh="解決工作日無法即時追蹤持股的問題。透過 Claude Code 實作 Telegram Bot，自動推送每日收盤損益報告（個股 + 總和），設定到價提醒，後端加入 Cache 機制避免頻繁打 API。" data-en="Solved the problem of tracking stock positions during work hours. Built a Telegram bot via Claude Code that auto-sends daily P&L reports (per stock + total), price alerts, and uses caching to minimize API calls.">解決工作日無法即時追蹤持股的問題，透過 Claude Code 實作 Telegram Bot，自動推送每日損益報告與到價提醒。</p>
+        <div class="ai-tags">
+          <span class="tag">Claude Code</span>
+          <span class="tag">Telegram Bot</span>
+          <span class="tag" data-zh="排程 + Cache" data-en="Scheduler + Cache">排程 + Cache</span>
+        </div>
+      </div>
+
+      <div class="ai-card">
+        <div class="ai-card-header">
+          <div class="ai-icon">🗓️</div>
+          <span class="ai-category" data-zh="日常工具 · Discord Bot" data-en="Daily Tool · Discord Bot">日常工具 · Discord Bot</span>
+        </div>
+        <h3 class="ai-title" data-zh="Discord × Google Calendar" data-en="Discord × Google Calendar">Discord × Google Calendar</h3>
+        <p class="ai-desc" data-zh="解決多平台管理待辦事項的分散問題。在 Discord 頻道以一句自然語言即可新增行事曆事項，透過 OpenAI API 分析語意後串接 Google Calendar，自動依類型（工作/生活/約會）以不同顏色分類。" data-en="Solved fragmented task management across platforms. A single natural-language message in Discord creates a calendar event, using OpenAI API for semantic parsing and Google Calendar API for sync, with auto color-coding by event type.">在 Discord 頻道以一句自然語言即可新增行事曆事項，透過 AI 語意分析串接 Google Calendar，自動依類型分色。</p>
+        <div class="ai-tags">
+          <span class="tag">Discord Bot</span>
+          <span class="tag">OpenAI API</span>
+          <span class="tag">Google Calendar</span>
+          <span class="tag" data-zh="自然語言處理" data-en="NLP">自然語言處理</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-header">
+      <span class="section-label" data-zh="關於我" data-en="About">關於我</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p class="about-intro" data-zh="軟體 PM，<br>正在成為<br>AI 的建造者。" data-en="Software PM<br>becoming an<br>AI builder.">軟體 PM，<br>正在成為<br>AI 的建造者。</p>
+      </div>
+      <div>
+        <p class="about-text" data-zh="我有軟體產品開發的完整經驗——從需求定義、規格撰寫、跨團隊協作，到數據追蹤與迭代優化。現在我把相同的 PM 思維帶進 AI 工具的使用與開發中。" data-en="I have end-to-end software product experience — from requirements definition and spec writing to cross-team collaboration and data-driven iteration. Now I'm applying that same PM mindset to building with and for AI.">我有軟體產品開發的完整經驗——從需求定義、規格撰寫、跨團隊協作，到數據追蹤與迭代優化。現在我把相同的 PM 思維帶進 AI 工具的使用與開發中。</p>
+        <p class="about-text" data-zh="對我來說，AI 不只是輔助工具，而是一種新的執行能力。我習慣找到自己的痛點，用 AI 快速驗證解法，再迭代改善——這個過程本身就是最好的 PM 訓練。" data-en="For me, AI isn't just a productivity tool — it's a new execution capability. I find my own pain points, use AI to rapidly validate solutions, then iterate. That process itself is the best PM training there is.">對我來說，AI 不只是輔助工具，而是一種新的執行能力。我習慣找到自己的痛點，用 AI 快速驗證解法，再迭代改善——這個過程本身就是最好的 PM 訓練。</p>
+        <div class="skills-list">
+          <span class="skill-tag" data-zh="產品策略" data-en="Product Strategy">產品策略</span>
+          <span class="skill-tag" data-zh="需求定義" data-en="Requirements">需求定義</span>
+          <span class="skill-tag" data-zh="數據分析" data-en="Data Analytics">數據分析</span>
+          <span class="skill-tag" data-zh="GA4 埋點" data-en="GA4 Tracking">GA4 埋點</span>
+          <span class="skill-tag">Prompt Engineering</span>
+          <span class="skill-tag">Claude API</span>
+          <span class="skill-tag">Figma / FigJam</span>
+          <span class="skill-tag">Notion</span>
+          <span class="skill-tag" data-zh="Replit 快速原型" data-en="Rapid Prototyping">Replit 快速原型</span>
+        </div>
+        <div style="margin-top: 32px; display: flex; flex-direction: column; gap: 10px;">
+          <a href="mailto:wxinn77@gmail.com" style="font-size: 13px; color: var(--text-secondary); text-decoration: none; display: flex; align-items: center; gap: 8px; transition: color 0.2s;" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <span style="font-size: 15px;">✉</span> wxinn77@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/xinhuiwu/" target="_blank" rel="noopener" style="font-size: 13px; color: var(--text-secondary); text-decoration: none; display: flex; align-items: center; gap: 8px; transition: color 0.2s;" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <span style="font-size: 15px;">in</span> linkedin.com/in/xinhuiwu
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span data-zh="© 2026 · AI Product Manager Portfolio" data-en="© 2026 · AI Product Manager Portfolio">© 2026 · AI Product Manager Portfolio</span>
+  <span data-zh="以 Claude Code 協助製作" data-en="Built with Claude Code">以 Claude Code 協助製作</span>
+</footer>
+
+<script>
+  let currentLang = 'zh';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+    document.querySelectorAll('[data-zh]').forEach(el => {
+      const text = el.getAttribute(`data-${lang}`);
+      if (text) el.innerHTML = text;
+    });
+    document.documentElement.lang = lang === 'zh' ? 'zh-TW' : 'en';
+  }
+</script>
+</body>
+</html>
